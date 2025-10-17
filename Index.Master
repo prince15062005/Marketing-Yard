@@ -1,0 +1,298 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Index.master.cs" Inherits="Marketing_Yard.Index" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Rajkot Marketing Yard - Digital Agriculture Marketplace</title>
+                    <link rel="stylesheet" href="css/style.css">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                </head>
+                <body>
+                    <header>
+                        <nav class="navbar">
+                            <div class="nav-container">
+                                <div class="logo">
+                                    <h2><i class="fas fa-seedling"></i>Rajkot Marketing Yard</h2>
+                                </div>
+                                <ul class="nav-menu">
+                                    <li class="nav-item">
+                                        <a href="index.aspx" class="nav-link active">Home</a>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a href="#" class="nav-link">Farmer <i class="fas fa-chevron-down"></i></a>
+                                        <div class="dropdown-content">
+                                            <a href="farmerregistration.aspx">Register</a>
+                                            <a href="farmerlogin.aspx">Login</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a href="#" class="nav-link">Buyer <i class="fas fa-chevron-down"></i></a>
+                                        <div class="dropdown-content">
+                                            <a href="Buyer_reg.aspx">Register</a>
+                                            <a href="Buyer_Login.aspx">Login</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="searchcrops.aspx" class="nav-link">Search Crops</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="announcements.aspx" class="nav-link">Announcements</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="about.aspx" class="nav-link">About Us</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="contact.aspx" class="nav-link">Contact</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="admin/Login.aspx" class="nav-link">Admin</a>
+                                    </li>
+                                </ul>
+                                <div class="hamburger">
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                </div>
+                            </div>
+                        </nav>
+                    </header>
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                <main>
+                    <!-- Hero Section -->
+                    <section class="hero">
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <h1>Revolutionizing Agricultural Trade</h1>
+                                <p>Connect directly with farmers and buyers through our advanced digital marketplace. Experience transparent pricing, secure transactions, and seamless trading in Rajkot's premier agricultural platform.</p>
+                                <div class="hero-buttons">
+                                    <a href="farmer-registration.html" class="btn btn-primary">
+                                        <i class="fas fa-user-plus"></i>Join as Farmer
+                                    </a>
+                                    <a href="buyer-registration.html" class="btn btn-secondary">
+                                        <i class="fas fa-shopping-cart"></i>Join as Buyer
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="hero-visual">
+                                <div class="hero-image-container">
+                                    <div class="floating-card farmer-card">
+                                        <i class="fas fa-user-farmer"></i>
+                                        <span>500+ Farmers</span>
+                                    </div>
+                                    <div class="floating-card buyer-card">
+                                        <i class="fas fa-user-tie"></i>
+                                        <span>200+ Buyers</span>
+                                    </div>
+                                    <div class="floating-card crop-card">
+                                        <i class="fas fa-seedling"></i>
+                                        <span>50+ Crops</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Features Section -->
+                    <section class="features">
+                        <div class="container">
+                            <div class="section-header">
+                                <h2>Why Choose Our Platform?</h2>
+                                <p>Empowering agricultural trade with cutting-edge technology and transparent processes</p>
+                            </div>
+                            <div class="features-grid">
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h3>Direct Connection</h3>
+                                    <p>Connect farmers directly with buyers, eliminating middlemen and ensuring fair prices for both parties through our transparent marketplace.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <h3>Secure Trading</h3>
+                                    <p>Advanced security protocols and verified user profiles ensure safe and trustworthy transactions for all participants.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h3>Real-time Pricing</h3>
+                                    <p>Access live market prices, trends, and analytics to make informed decisions about your agricultural products.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <h3>Mobile Friendly</h3>
+                                    <p>Trade anywhere, anytime with our responsive mobile platform designed for farmers and buyers on the go.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-handshake"></i>
+                                    </div>
+                                    <h3>Quality Assurance</h3>
+                                    <p>Rigorous quality checks and verification processes ensure you get the best agricultural products every time.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-headset"></i>
+                                    </div>
+                                    <h3>24/7 Support</h3>
+                                    <p>Round-the-clock customer support to help you with any questions or issues you may encounter.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Stats Section -->
+                    <section class="stats">
+                        <div class="container">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <h3>500+</h3>
+                                    <p>Registered Farmers</p>
+                                </div>
+                                <div class="stat-item">
+                                    <h3>200+</h3>
+                                    <p>Active Buyers</p>
+                                </div>
+                                <div class="stat-item">
+                                    <h3>50+</h3>
+                                    <p>Crop Varieties</p>
+                                </div>
+                                <div class="stat-item">
+                                    <h3>₹2Cr+</h3>
+                                    <p>Total Trade Value</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Announcements Section -->
+                    <section class="announcements">
+                        <div class="container">
+                            <div class="section-header">
+                                <h2>Latest Updates</h2>
+                                <p>Stay informed with the latest news and announcements from Rajkot Marketing Yard</p>
+                            </div>
+                            <div class="announcement-card">
+                                <h3><i class="fas fa-bullhorn"></i>New Mobile App Launch</h3>
+                                <p>We're excited to announce the launch of our new mobile application! Download now for an enhanced trading experience with push notifications and offline capabilities.</p>
+                                <small>Posted: 2 days ago</small>
+                            </div>
+                            <div class="announcement-card">
+                                <h3><i class="fas fa-chart-bar"></i>Market Price Updates</h3>
+                                <p>Real-time market prices for wheat, cotton, and groundnut are now available. Check our price dashboard for the latest updates and trends.</p>
+                                <small>Posted: 1 week ago</small>
+                            </div>
+                            <div class="announcement-card">
+                                <h3><i class="fas fa-graduation-cap"></i>Training Program</h3>
+                                <p>Free digital literacy training for farmers starts next month. Learn how to use our platform effectively and maximize your profits.</p>
+                                <small>Posted: 2 weeks ago</small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CTA Section -->
+                    <section class="cta">
+                        <div class="container">
+                            <h2>Ready to Start Trading?</h2>
+                            <p>Join thousands of farmers and buyers who are already benefiting from our digital marketplace</p>
+                            <div class="hero-buttons">
+                                <a href="farmer-registration.html" class="btn btn-primary">
+                                    <i class="fas fa-user-plus"></i>Register as Farmer
+                                </a>
+                                <a href="buyer-registration.html" class="btn btn-secondary">
+                                    <i class="fas fa-shopping-cart"></i>Register as Buyer
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-section">
+                                <h3><i class="fas fa-seedling"></i>Rajkot Marketing Yard</h3>
+                                <p>Empowering farmers and buyers through digital innovation and transparent agricultural trade. Join the future of farming today.</p>
+                            </div>
+                            <div class="footer-section">
+                                <h4>Quick Links</h4>
+                                <ul>
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                    <li><a href="announcements.html">Announcements</a></li>
+                                    <li><a href="search-crops.html">Search Crops</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-section">
+                                <h4>For Farmers</h4>
+                                <ul>
+                                    <li><a href="farmer-registration.html">Register</a></li>
+                                    <li><a href="farmer-login.html">Login</a></li>
+                                    <li><a href="#">Sell Crops</a></li>
+                                    <li><a href="#">Market Prices</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-section">
+                                <h4>For Buyers</h4>
+                                <ul>
+                                    <li><a href="buyer-registration.html">Register</a></li>
+                                    <li><a href="buyer-login.html">Login</a></li>
+                                    <li><a href="search-crops.html">Buy Crops</a></li>
+                                    <li><a href="#">Quality Standards</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <p>&copy; 2024 Rajkot Marketing Yard. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i>for farmers</p>
+                        </div>
+                    </div>
+                </footer>
+
+                <script src="js/validation.js"></script>
+                <script>
+                    // Initialize mobile navigation
+                    document.addEventListener('DOMContentLoaded', function () {
+                        MarketingYard.initMobileNav();
+
+                        // Header scroll effect
+                        window.addEventListener('scroll', function () {
+                            const header = document.querySelector('header');
+                            if (window.scrollY > 100) {
+                                header.classList.add('scrolled');
+                            } else {
+                                header.classList.remove('scrolled');
+                            }
+                        });
+                    });
+                </script>
+</body>
+</html>
+</asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

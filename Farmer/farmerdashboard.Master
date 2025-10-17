@@ -1,0 +1,602 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="farmerdashboard.master.cs" Inherits="Marketing_Yard.farmerdashboard" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Farmer Dashboard - Rajkot Marketing Yard</title>
+                    <link rel="stylesheet" href="css/style.css">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                </head>
+                <body>
+                    <header>
+                        <nav class="navbar">
+                            <div class="nav-container">
+                                <div class="nav-logo">
+                                    <h2><i class="fas fa-seedling"></i>Rajkot Marketing Yard</h2>
+                                </div>
+                                <ul class="nav-menu">
+                                    <li class="nav-item">
+                                        <a href="farmerdashboard.aspx" class="nav-link">Home</a>
+                                    </li>
+                                   <%-- <li class="nav-item dropdown">
+                                        <a href="#" class="nav-link">Farmer <i class="fas fa-chevron-down"></i></a>
+                                        <div class="dropdown-content">
+                                            <a href="farmer-registration.html">Register</a>
+                                            <a href="farmer-login.html">Login</a>
+                                            <a href="farmer-dashboard.html" class="active">Dashboard</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a href="#" class="nav-link">Buyer <i class="fas fa-chevron-down"></i></a>
+                                        <div class="dropdown-content">
+                                            <a href="buyer-registration.html">Register</a>
+                                            <a href="buyer-login.html">Login</a>
+                                        </div>
+                                    </li>--%>
+                                    <li class="nav-item">
+                                        <a href="searchcrops.aspx" class="nav-link">Search Crops</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="announcements.aspx" class="nav-link">Announcements</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="about.aspx" class="nav-link">About Us</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="contact.aspx" class="nav-link">Contact</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <span class="nav-link" id="farmer-name">Welcome, Farmer</span>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#" class="nav-link" onclick="MarketingYard.logout()">
+                                            <i class="fas fa-sign-out-alt"></i>Logout
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div class="hamburger">
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                </div>
+                            </div>
+                        </nav>
+                    </header>
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                <main>
+                    <!-- Dashboard Header -->
+                    <section class="dashboard-header">
+                        <div class="container">
+                            <h1><i class="fas fa-tachometer-alt"></i>Farmer Dashboard</h1>
+                            <p>Manage your crops, track market prices, and grow your farming business with our comprehensive tools</p>
+                        </div>
+                    </section>
+
+                    <!-- Dashboard Navigation -->
+                    <section class="dashboard-nav">
+                        <div class="container">
+                            <ul>
+                                <li><a href="#overview" class="dashboard-tab active" data-tab="overview">
+                                    <i class="fas fa-chart-pie"></i>Overview
+                                </a></li>
+                                <li><a href="#add-crop" class="dashboard-tab" data-tab="add-crop">
+                                    <i class="fas fa-plus-circle"></i>Add Crop
+                                </a></li>
+                                <li><a href="#my-crops" class="dashboard-tab" data-tab="my-crops">
+                                    <i class="fas fa-list"></i>My Crops
+                                </a></li>
+                                <li><a href="#market-prices" class="dashboard-tab" data-tab="market-prices">
+                                    <i class="fas fa-chart-line"></i>Market Prices
+                                </a></li>
+                                <li><a href="#orders" class="dashboard-tab" data-tab="orders">
+                                    <i class="fas fa-shopping-cart"></i>Orders
+                                </a></li>
+                                <li><a href="#analytics" class="dashboard-tab" data-tab="analytics">
+                                    <i class="fas fa-chart-bar"></i>Analytics
+                                </a></li>
+                                <li><a href="#profile" class="dashboard-tab" data-tab="profile">
+                                    <i class="fas fa-user"></i>Profile
+                                </a></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <div class="container">
+                        <!-- Overview Tab -->
+                        <div id="overview" class="tab-content active">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <div class="stat-title">Total Crops Listed</div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-seedling"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-value" id="total-crops">12</div>
+                                    <div class="stat-change">+2 from last month</div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <div class="stat-title">Active Listings</div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-value" id="active-crops">8</div>
+                                    <div class="stat-change">+1 this week</div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <div class="stat-title">Total Revenue</div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-rupee-sign"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-value" id="total-value">₹45,000</div>
+                                    <div class="stat-change">+15% from last month</div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <div class="stat-title">Days Active</div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-calendar"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-value" id="days-active">45</div>
+                                    <div class="stat-change">+5 this week</div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <div class="stat-title">Pending Orders</div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-value">3</div>
+                                    <div class="stat-change">1 new today</div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <div class="stat-title">Customer Rating</div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <div class="stat-value">4.8</div>
+                                    <div class="stat-change">+0.2 from last week</div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="card mt-3">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-clock"></i>Recent Activity</h3>
+                                </div>
+                                <div id="recent-activity">
+                                    <!-- Activity will be loaded here -->
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="card mt-3">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-bolt"></i>Quick Actions</h3>
+                                </div>
+                                <div class="p-2">
+                                    <div class="d-flex justify-center" style="gap: 1rem; flex-wrap: wrap;">
+                                        <button class="btn btn-primary" onclick="switchTab('add-crop')">
+                                            <i class="fas fa-plus"></i>Add New Crop
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="switchTab('my-crops')">
+                                            <i class="fas fa-list"></i>View My Crops
+                                        </button>
+                                        <button class="btn btn-outline" onclick="switchTab('market-prices')">
+                                            <i class="fas fa-chart-line"></i>Check Prices
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add Crop Tab -->
+                        <div id="add-crop" class="tab-content">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-plus-circle"></i>Add New Crop</h3>
+                                </div>
+                                <form id="add-crop-form">
+                                    <div class="filter-row">
+                                        <div class="form-group">
+                                            <label for="crop-type">Crop Type *</label>
+                                            <select id="crop-type" name="cropType" class="form-control" required>
+                                                <option value="">Select Crop Type</option>
+                                                <option value="Wheat">Wheat</option>
+                                                <option value="Rice">Rice</option>
+                                                <option value="Cotton">Cotton</option>
+                                                <option value="Groundnut">Groundnut</option>
+                                                <option value="Sugarcane">Sugarcane</option>
+                                                <option value="Onion">Onion</option>
+                                                <option value="Potato">Potato</option>
+                                                <option value="Tomato">Tomato</option>
+                                                <option value="Chili">Chili</option>
+                                                <option value="Turmeric">Turmeric</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <div id="crop-type-error" class="error-message" style="display: none;"></div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="variety">Variety</label>
+                                            <input type="text" id="variety" name="variety" class="form-control" placeholder="e.g., HD-2967, Bt Cotton">
+                                            <div id="variety-error" class="error-message" style="display: none;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="filter-row">
+                                        <div class="form-group">
+                                            <label for="quantity">Quantity *</label>
+                                            <input type="number" id="quantity" name="quantity" class="form-control" min="1" step="0.1" required>
+                                            <div id="quantity-error" class="error-message" style="display: none;"></div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="unit">Unit *</label>
+                                            <select id="unit" name="unit" class="form-control" required>
+                                                <option value="">Select Unit</option>
+                                                <option value="Kg">Kilogram (Kg)</option>
+                                                <option value="Quintal">Quintal</option>
+                                                <option value="Ton">Ton</option>
+                                                <option value="Bag">Bag</option>
+                                            </select>
+                                            <div id="unit-error" class="error-message" style="display: none;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="filter-row">
+                                        <div class="form-group">
+                                            <label for="price-per-kg">Price per Kg (₹) *</label>
+                                            <input type="number" id="price-per-kg" name="pricePerKg" class="form-control" min="1" step="0.1" required>
+                                            <div id="price-per-kg-error" class="error-message" style="display: none;"></div>
+                                            <small class="text-info">Market rate: <span id="market-rate">-</span></small>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="harvest-date">Harvest Date *</label>
+                                            <input type="date" id="harvest-date" name="harvestDate" class="form-control" required>
+                                            <div id="harvest-date-error" class="error-message" style="display: none;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="location">Location *</label>
+                                        <input type="text" id="location" name="location" class="form-control" placeholder="Village, District" required>
+                                        <div id="location-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="description">Description</label>
+                                        <textarea id="description" name="description" class="form-control" rows="3" placeholder="Additional details about the crop quality, storage conditions, etc."></textarea>
+                                        <div id="description-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div id="add-crop-message" class="error-message" style="display: none;"></div>
+
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-plus"></i>Add Crop
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- My Crops Tab -->
+                        <div id="my-crops" class="tab-content">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-list"></i>My Crops</h3>
+                                    <div style="margin-left: auto;">
+                                        <button class="btn btn-primary" onclick="switchTab('add-crop')">
+                                            <i class="fas fa-plus"></i>Add New
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Filters -->
+                                <div class="search-filters">
+                                    <div class="filter-row">
+                                        <div class="form-group">
+                                            <label for="filter-crop-type">Filter by Crop Type</label>
+                                            <select id="filter-crop-type" class="form-control">
+                                                <option value="">All Crops</option>
+                                                <option value="Wheat">Wheat</option>
+                                                <option value="Rice">Rice</option>
+                                                <option value="Cotton">Cotton</option>
+                                                <option value="Groundnut">Groundnut</option>
+                                                <option value="Sugarcane">Sugarcane</option>
+                                                <option value="Onion">Onion</option>
+                                                <option value="Potato">Potato</option>
+                                                <option value="Tomato">Tomato</option>
+                                                <option value="Chili">Chili</option>
+                                                <option value="Turmeric">Turmeric</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="filter-status">Filter by Status</label>
+                                            <select id="filter-status" class="form-control">
+                                                <option value="">All Status</option>
+                                                <option value="available">Available</option>
+                                                <option value="sold">Sold</option>
+                                                <option value="expired">Expired</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="table-container">
+                                    <table class="table" id="crops-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Crop Type</th>
+                                                <th>Variety</th>
+                                                <th>Quantity</th>
+                                                <th>Price/Kg</th>
+                                                <th>Total Value</th>
+                                                <th>Status</th>
+                                                <th>Date Added</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="crops-table-body">
+                                            <!-- Crops will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Market Prices Tab -->
+                        <div id="market-prices" class="tab-content">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-chart-line"></i>Current Market Prices</h3>
+                                    <small>Updated daily by market administrators</small>
+                                </div>
+                                <div class="table-container">
+                                    <table class="table" id="market-prices-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Crop Type</th>
+                                                <th>Current Price (₹/Kg)</th>
+                                                <th>Trend</th>
+                                                <th>Last Updated</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="market-prices-body">
+                                            <!-- Market prices will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profile Tab -->
+                        <div id="profile" class="tab-content">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-user"></i>Farmer Profile</h3>
+                                </div>
+                                <div id="farmer-profile">
+                                    <!-- Profile will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-section">
+                                <h3><i class="fas fa-seedling"></i>Rajkot Marketing Yard</h3>
+                                <p>Empowering farmers and buyers through digital agriculture marketplace</p>
+                            </div>
+                            <div class="footer-section">
+                                <h4>Quick Links</h4>
+                                <ul>
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                    <li><a href="announcements.html">Announcements</a></li>
+                                    <li><a href="search-crops.html">Search Crops</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-section">
+                                <h4>For Farmers</h4>
+                                <ul>
+                                    <li><a href="farmer-registration.html">Register</a></li>
+                                    <li><a href="farmer-login.html">Login</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-section">
+                                <h4>For Buyers</h4>
+                                <ul>
+                                    <li><a href="buyer-registration.html">Register</a></li>
+                                    <li><a href="buyer-login.html">Login</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <p>&copy; 2025 Rajkot Marketing Yard. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+
+                <script src="js/validation.js"></script>
+                <script>
+        // Dashboard functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.nav-link');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+
+            // Add active class to clicked button
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial data
+            loadFarmerProfile();
+            loadMarketPrices();
+            loadFarmerCrops();
+            
+            // Set default active tab
+            switchTab('add-crop');
+        });
+
+        function loadFarmerProfile() {
+            // This will be handled by ASP.NET
+            const profileDiv = document.getElementById('farmer-profile');
+            if (profileDiv) {
+                profileDiv.innerHTML = `
+                    <div class="profile-info">
+                        <h4>Farmer Information</h4>
+                        <p><strong>Name:</strong> John Doe</p>
+                        <p><strong>Village:</strong> Rajkot Village</p>
+                        <p><strong>District:</strong> Rajkot</p>
+                        <p><strong>Phone:</strong> +91 98765 43210</p>
+                        <p><strong>Email:</strong> john.doe@example.com</p>
+                    </div>
+                `;
+            }
+        }
+
+        function loadMarketPrices() {
+            // This will be handled by ASP.NET
+            const tbody = document.getElementById('market-prices-body');
+            if (tbody) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td>Wheat</td>
+                        <td>₹2,200</td>
+                        <td><span class="text-success">↑ +5%</span></td>
+                        <td>2024-01-15</td>
+                    </tr>
+                    <tr>
+                        <td>Rice</td>
+                        <td>₹3,100</td>
+                        <td><span class="text-success">↑ +3%</span></td>
+                        <td>2024-01-15</td>
+                    </tr>
+                    <tr>
+                        <td>Cotton</td>
+                        <td>₹6,500</td>
+                        <td><span class="text-danger">↓ -2%</span></td>
+                        <td>2024-01-15</td>
+                    </tr>
+                `;
+            }
+        }
+
+        function loadFarmerCrops() {
+            // This will be handled by ASP.NET
+            const tbody = document.getElementById('crops-table-body');
+            if (tbody) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td>Wheat</td>
+                        <td>Local</td>
+                        <td>1000 kg</td>
+                        <td>₹2,200</td>
+                        <td>₹22,00,000</td>
+                        <td><span class="text-success">Available</span></td>
+                        <td>2024-01-10</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary">Edit</button>
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Form submission handlers
+        function submitCropForm() {
+            // This will be handled by ASP.NET
+            MarketingYard.showNotification('Crop added successfully!', 'success');
+            document.getElementById('crop-form').reset();
+        }
+
+        function searchCrops() {
+            // This will be handled by ASP.NET
+            MarketingYard.showNotification('Searching crops...', 'info');
+        }
+
+        function clearFilters() {
+            // This will be handled by ASP.NET
+            const filters = document.querySelectorAll('input[type="text"], select');
+            filters.forEach(filter => {
+                filter.value = '';
+            });
+            MarketingYard.showNotification('Filters cleared', 'info');
+        }
+
+        function closeContactModal() {
+            // This will be handled by ASP.NET
+            const modal = document.getElementById('contact-modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function sendMessage() {
+            // This will be handled by ASP.NET
+            MarketingYard.showNotification('Message sent successfully!', 'success');
+            closeContactModal();
+        }
+                </script>
+</body>
+</html>
+</asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

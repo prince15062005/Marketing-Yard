@@ -1,0 +1,203 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Register.master.cs" Inherits="Marketing_Yard.admin.Register" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Admin Registration - Rajkot Marketing Yard</title>
+                    <link rel="stylesheet" href="../admin/css/admin.css">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                </head>
+            </asp:ContentPlaceHolder>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                <body>
+                    <div class="auth-container">
+                        <div class="auth-card">
+                            <div class="auth-header">
+                                <h1>Create Admin Account</h1>
+                                <p>Register for admin access</p>
+                            </div>
+
+                            <div class="auth-body">
+                                <form id="registerForm" action="#" method="POST">
+                                    <div class="form-group">
+                                        <label for="fullName">Full Name</label>
+                                        <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Enter your full name" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="username">Username</label>
+                                        <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="password">Password</label>
+                                        <div style="position: relative;">
+                                            <input type="password" id="password" name="password" class="form-control"
+                                                placeholder="Create a password" required>
+                                            <button type="button" class="toggle-password"
+                                                style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray-500); cursor: pointer;"
+                                                aria-label="Toggle password visibility">
+                                                <i class="far fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <small style="display: block; margin-top: 0.5rem; color: var(--gray-500); font-size: 0.8125rem;">Must be at least 8 characters long
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="confirmPassword">Confirm Password</label>
+                                        <div style="position: relative;">
+                                            <input type="password" id="confirmPassword" name="confirmPassword"
+                                                class="form-control" placeholder="Confirm your password" required>
+                                            <button type="button" class="toggle-confirm-password"
+                                                style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray-500); cursor: pointer;"
+                                                aria-label="Toggle password visibility">
+                                                <i class="far fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group" style="margin: 1.5rem 0;">
+                                        <div style="display: flex; align-items: flex-start;">
+                                            <input type="checkbox" id="terms" name="terms" required
+                                                style="width: 1.25rem; height: 1.25rem; margin: 0.25rem 0.5rem 0 0; accent-color: var(--primary-500);">
+                                            <label for="terms" style="font-size: 0.9375rem; color: var(--gray-700); line-height: 1.5; cursor: pointer;">
+                                                I agree to the 
+                                <a href="#" style="color: var(--primary-600); text-decoration: none; font-weight: 500;">Terms of Service</a>
+                                                and 
+                                <a href="#" style="color: var(--primary-600); text-decoration: none; font-weight: 500;">Privacy Policy</a>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary"
+                                        style="display: block; width: 100%; padding: 0.75rem; font-size: 1rem; font-weight: 500; border: none; border-radius: 0.375rem; background: var(--primary-600); color: white; cursor: pointer; transition: background-color 0.2s;">
+                                        Create Account
+                                    </button>
+
+                                    <div style="margin-top: 2rem; text-align: center;">
+                                        <p style="color: var(--gray-600); font-size: 0.9375rem; margin: 0;">
+                                            Already have an account? 
+                            <a href="login.html" style="color: var(--primary-600); text-decoration: none; font-weight: 500;">Sign in
+                            </a>
+                                        </p>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="auth-footer">
+                                <p>&copy; 2025 Rajkot Marketing Yard. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </div>
+            </asp:ContentPlaceHolder>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+                <style>
+                    .form-control:focus {
+                        border-color: var(--primary-500);
+                        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+                        outline: none;
+                    }
+
+                    .form-control {
+                        width: 100%;
+                        padding: 0.75rem 1rem;
+                        border: 1px solid var(--gray-300);
+                        border-radius: 0.375rem;
+                        font-size: 1rem;
+                        transition: border-color 0.2s, box-shadow 0.2s;
+                    }
+
+                    .form-group {
+                        margin-bottom: 1.5rem;
+                    }
+
+                        .form-group label {
+                            display: block;
+                            margin-bottom: 0.5rem;
+                            font-weight: 500;
+                            color: var(--gray-700);
+                            font-size: 0.9375rem;
+                        }
+
+                    .btn-primary:hover {
+                        background: var(--primary-700);
+                    }
+                </style>
+
+                <script>
+                    // Toggle password visibility
+                    function togglePassword(inputId, button) {
+                        const passwordInput = document.getElementById(inputId);
+                        const icon = button.querySelector('i');
+
+                        if (passwordInput.type === 'password') {
+                            passwordInput.type = 'text';
+                            icon.classList.remove('fa-eye');
+                            icon.classList.add('fa-eye-slash');
+                        } else {
+                            passwordInput.type = 'password';
+                            icon.classList.remove('fa-eye-slash');
+                            icon.classList.add('fa-eye');
+                        }
+                    }
+
+                    // Add event listeners for password toggles
+                    document.querySelector('.toggle-password').addEventListener('click', function () {
+                        togglePassword('password', this);
+                    });
+
+                    document.querySelector('.toggle-confirm-password').addEventListener('click', function () {
+                        togglePassword('confirmPassword', this);
+                    });
+
+                    // Password validation
+                    const password = document.getElementById('password');
+                    const confirmPassword = document.getElementById('confirmPassword');
+
+                    function validatePassword() {
+                        if (password.value !== confirmPassword.value) {
+                            confirmPassword.setCustomValidity("Passwords don't match");
+                        } else {
+                            confirmPassword.setCustomValidity('');
+                        }
+                    }
+
+                    password.onchange = validatePassword;
+                    confirmPassword.onkeyup = validatePassword;
+
+                    // Handle form submission
+                    document.getElementById('registerForm').addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        // In a real app, you would validate and submit the form here
+                        // For demo, we'll just show a success message and redirect
+                        alert('Registration successful! Please wait for administrator approval.');
+                        window.location.href = 'login.html';
+                    });
+                </script>
+</body>
+</html>
+</asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

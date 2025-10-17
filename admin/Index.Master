@@ -1,0 +1,349 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Index.master.cs" Inherits="Marketing_Yard.admin.Index" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Dashboard - Rajkot Marketing Yard</title>
+                    <link rel="stylesheet" href="css/admin.css">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                </head>
+                <body>
+                    <div class="admin-layout">
+                        <!-- Sidebar -->
+                        <aside class="sidebar">
+                            <div class="sidebar-header">
+                                <h2><i class="fas fa-seedling"></i>Admin Panel</h2>
+                            </div>
+                            <nav class="sidebar-nav">
+                                <div class="nav-section">
+                                    <h3>Main</h3>
+                                    <ul class="nav-item">
+                                        <li><a href="index.aspx" class="nav-link active"><i class="fas fa-tachometer-alt"></i>Dashboard </a></li>
+                                    </ul>
+                                </div>
+                                <div class="nav-section">
+                                    <h3>Users</h3>
+                                    <ul class="nav-item">
+                                        <li><a href="farmers.aspx" class="nav-link"><i class="fas fa-user-farmer"></i>Farmers </a></li>
+                                        <li><a href="buyers.aspx" class="nav-link"><i class="fas fa-user-tie"></i>Buyers </a></li>
+                                    </ul>
+                                </div>
+                                <div class="nav-section">
+                                    <h3>Content</h3>
+                                    <ul class="nav-item">
+                                        <li><a href="crops.aspx" class="nav-link"><i class="fas fa-seedling"></i>Crops </a></li>
+                                        <li><a href="announcements.aspx" class="nav-link"><i class="fas fa-bullhorn"></i>Announcements </a></li>
+                                        <li><a href="marketprices.aspx" class="nav-link"><i class="fas fa-chart-line"></i>Market Prices </a></li>
+                                    </ul>
+                                </div>
+                                <div class="nav-section">
+                                    <h3>System</h3>
+                                    <ul class="nav-item">
+                                        <li><a href="reports.aspx" class="nav-link"><i class="fas fa-chart-bar"></i>Reports </a></li>
+                                        <li><a href="settings.aspx" class="nav-link"><i class="fas fa-cog"></i>Settings </a></li>
+                                        <li><a href="profile.aspx" class="nav-link"><i class="fas fa-user"></i>Profile </a></li>
+                                        <li>
+                                            <asp:LinkButton ID="lblogout" runat="server" OnClick="lblogout_Click">Logout</asp:LinkButton>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </nav>
+                        </aside>
+                    </div>
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                <main class="main-content">
+                    <!-- Header -->
+                    <header class="header">
+                        <div class="header-left">
+                            <h1>Dashboard Overview</h1>
+                        </div>
+                        <div class="header-right">
+                            <div class="user-info">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <div>Admin User</div>
+                                    <small>Administrator</small>
+                                </div>
+                            </div>
+                            <button class="logout-btn" onclick="MarketingYard.logout()">
+                                <i class="fas fa-sign-out-alt"></i>Logout
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Dashboard Content -->
+                    <div class="dashboard-content">
+                        <!-- Stats Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-title">Total Users</div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">1,247</div>
+                                <div class="stat-change">+12% from last month</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-title">Active Farmers</div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-user-farmer"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">856</div>
+                                <div class="stat-change">+8% from last month</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-title">Registered Buyers</div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">391</div>
+                                <div class="stat-change">+15% from last month</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-title">Total Crops</div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-seedling"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">2,134</div>
+                                <div class="stat-change">+23% from last month</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-title">Monthly Revenue</div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-rupee-sign"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">₹45.2L</div>
+                                <div class="stat-change">+18% from last month</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-title">Active Listings</div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-list"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">1,892</div>
+                                <div class="stat-change">+7% from last month</div>
+                            </div>
+                        </div>
+
+                        <!-- Action Cards -->
+                        <div class="actions-grid">
+                            <div class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <h3>Add New User</h3>
+                                <p>Register new farmers or buyers to the platform</p>
+                                <button class="btn btn-primary" onclick="MarketingYard.showModal('add-user-modal')">
+                                    <i class="fas fa-plus"></i>Add User
+                                </button>
+                            </div>
+
+                            <div class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-bullhorn"></i>
+                                </div>
+                                <h3>Create Announcement</h3>
+                                <p>Post important updates and notifications</p>
+                                <button class="btn btn-secondary" onclick="MarketingYard.showModal('announcement-modal')">
+                                    <i class="fas fa-plus"></i>Create Post
+                                </button>
+                            </div>
+
+                            <div class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>Update Prices</h3>
+                                <p>Set current market prices for crops</p>
+                                <button class="btn btn-outline" onclick="MarketingYard.showModal('price-modal')">
+                                    <i class="fas fa-edit"></i>Update Prices
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Activity Feed -->
+                        <div class="activity-feed">
+                            <div class="activity-header">
+                                <h3><i class="fas fa-clock"></i>Recent Activity</h3>
+                            </div>
+                            <ul class="activity-list">
+                                <li class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>New Farmer Registration</h4>
+                                        <p>Ramesh Patel registered as a new farmer</p>
+                                    </div>
+                                    <div class="activity-time">2 minutes ago</div>
+                                </li>
+                                <li class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-seedling"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>Crop Listing Added</h4>
+                                        <p>Wheat crop listed by Farmer ID #1234</p>
+                                    </div>
+                                    <div class="activity-time">15 minutes ago</div>
+                                </li>
+                                <li class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>Purchase Completed</h4>
+                                        <p>Buyer ID #5678 purchased 500kg wheat</p>
+                                    </div>
+                                    <div class="activity-time">1 hour ago</div>
+                                </li>
+                                <li class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>New Buyer Registration</h4>
+                                        <p>ABC Traders registered as a new buyer</p>
+                                    </div>
+                                    <div class="activity-time">2 hours ago</div>
+                                </li>
+                                <li class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>Announcement Posted</h4>
+                                        <p>New mobile app launch announcement</p>
+                                    </div>
+                                    <div class="activity-time">3 hours ago</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </main>
+        </div>
+
+        <!-- Modals -->
+        <div id="add-user-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="MarketingYard.closeModal('add-user-modal')">&times;</span>
+                <h2>Add New User</h2>
+                <form>
+                    <div class="form-group">
+                        <label>User Type</label>
+                        <select class="form-control">
+                            <option>Farmer</option>
+                            <option>Buyer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-control" placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" class="form-control" placeholder="Enter phone number">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add User</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="announcement-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="MarketingYard.closeModal('announcement-modal')">&times;</span>
+                <h2>Create Announcement</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" class="form-control" placeholder="Enter announcement title">
+                    </div>
+                    <div class="form-group">
+                        <label>Content</label>
+                        <textarea class="form-control" rows="4" placeholder="Enter announcement content"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Post Announcement</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="price-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="MarketingYard.closeModal('price-modal')">&times;</span>
+                <h2>Update Market Prices</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Crop</label>
+                        <select class="form-control">
+                            <option>Wheat</option>
+                            <option>Cotton</option>
+                            <option>Groundnut</option>
+                            <option>Rice</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price per kg (₹)</label>
+                        <input type="number" class="form-control" placeholder="Enter price">
+                    </div>
+                    <button type="submit" class="btn btn-outline">Update Price</button>
+                </form>
+            </div>
+        </div>
+
+        </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+                <script src="../js/validation.js"></script>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        // Show welcome notification
+                        setTimeout(() => {
+                            MarketingYard.showNotification('Welcome to Admin Dashboard!', 'success');
+                        }, 1000);
+                    });
+                </script>
+</body>
+</html>
+</asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

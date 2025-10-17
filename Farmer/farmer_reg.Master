@@ -1,0 +1,246 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="farmer_reg.Master.cs" Inherits="Marketing_Yard.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Farmer Registration - Rajkot Marketing Yard</title>
+                    <link rel="stylesheet" href="css/style.css">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                </head>
+                <body>
+                    <header>
+                        <nav class="navbar">
+                            <div class="nav-container">
+                                <div class="nav-logo">
+                                    <h2><i class="fas fa-seedling"></i>Rajkot Marketing Yard</h2>
+                                </div>
+                                <ul class="nav-menu">
+                                    <li class="nav-item">
+                                        <a href="index.aspx" class="nav-link active">Home</a>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a href="#" class="nav-link">Farmer <i class="fas fa-chevron-down"></i></a>
+                                        <div class="dropdown-content">
+                                            <a href="farmerregistration.aspx">Register</a>
+                                            <a href="farmerlogin.aspx">Login</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a href="#" class="nav-link">Buyer <i class="fas fa-chevron-down"></i></a>
+                                        <div class="dropdown-content">
+                                            <a href="Buyer_reg.aspx">Register</a>
+                                            <a href="Buyer_Login.aspx">Login</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="searchcrops.aspx" class="nav-link">Search Crops</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="announcements.aspx" class="nav-link">Announcements</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="about.aspx" class="nav-link">About Us</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="contact.aspx" class="nav-link">Contact</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="admin/Login.aspx" class="nav-link">Admin</a>
+                                    </li>
+                                </ul>
+                                <div class="hamburger">
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                </div>
+                            </div>
+                        </nav>
+                    </header>
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                <main>
+                    <section class="hero" style="min-height: auto; padding: 40px 0;">
+                        <div class="container">
+                            <div class="form-container">
+                                <h2 class="text-center mb-3">
+                                    <i class="fas fa-user-plus"></i>Farmer Registration
+                                </h2>
+                                <p class="text-center mb-3">Join our platform to sell your crops directly to buyers</p>
+
+                                <form id="farmer-registration-form">
+                                    <div class="form-group">
+                                        <label for="name">Full Name *</label>
+                                        <input type="text" id="name" name="name" class="form-control" required>
+                                        <div id="name-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="email">Email Address *</label>
+                                        <input type="email" id="email" name="email" class="form-control" required>
+                                        <div id="email-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="10-digit mobile number" required>
+                                        <div id="phone-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="password">Password *</label>
+                                        <input type="password" id="password" name="password" class="form-control" minlength="6" required>
+                                        <div id="password-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="confirm-password">Confirm Password *</label>
+                                        <input type="password" id="confirm-password" name="confirmPassword" class="form-control" required>
+                                        <div id="confirm-password-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="address">Farm Address *</label>
+                                        <textarea id="address" name="address" class="form-control" rows="3" required></textarea>
+                                        <div id="address-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="village">Village/City *</label>
+                                        <input type="text" id="village" name="village" class="form-control" required>
+                                        <div id="village-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="district">District *</label>
+                                        <select id="district" name="district" class="form-control" required>
+                                            <option value="">Select District</option>
+                                            <option value="Rajkot">Rajkot</option>
+                                            <option value="Ahmedabad">Ahmedabad</option>
+                                            <option value="Surat">Surat</option>
+                                            <option value="Vadodara">Vadodara</option>
+                                            <option value="Jamnagar">Jamnagar</option>
+                                            <option value="Junagadh">Junagadh</option>
+                                            <option value="Bhavnagar">Bhavnagar</option>
+                                            <option value="Gandhinagar">Gandhinagar</option>
+                                            <option value="Anand">Anand</option>
+                                            <option value="Mehsana">Mehsana</option>
+                                        </select>
+                                        <div id="district-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="farm-size">Farm Size (in acres) *</label>
+                                        <input type="number" id="farm-size" name="farmSize" class="form-control" min="0.1" step="0.1" required>
+                                        <div id="farm-size-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="crops-grown">Primary Crops Grown *</label>
+                                        <input type="text" id="crops-grown" name="cropsGrown" class="form-control" placeholder="e.g., Wheat, Cotton, Groundnut" required>
+                                        <div id="crops-grown-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="experience">Farming Experience (years) *</label>
+                                        <input type="number" id="experience" name="experience" class="form-control" min="0" max="100" required>
+                                        <div id="experience-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="bank-account">Bank Account Number</label>
+                                        <input type="text" id="bank-account" name="bankAccount" class="form-control" placeholder="For payment purposes">
+                                        <div id="bank-account-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="ifsc-code">IFSC Code</label>
+                                        <input type="text" id="ifsc-code" name="ifscCode" class="form-control" placeholder="Bank IFSC Code">
+                                        <div id="ifsc-code-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="terms" name="terms" required>
+                                            I agree to the <a href="#" style="color: #4a7c59;">Terms and Conditions</a> *
+                                        </label>
+                                        <div id="terms-error" class="error-message" style="display: none;"></div>
+                                    </div>
+
+                                    <div id="registration-message" class="error-message" style="display: none;"></div>
+
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-user-plus"></i>Register as Farmer
+                                    </button>
+                                </form>
+
+                                <div class="text-center mt-3">
+                                    <p>Already have an account? <a href="farmer-login.html" style="color: #4a7c59;">Login here</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-section">
+                                <h3><i class="fas fa-seedling"></i>Rajkot Marketing Yard</h3>
+                                <p>Empowering farmers and buyers through digital agriculture marketplace</p>
+                            </div>
+                            <div class="footer-section">
+                                <h4>Quick Links</h4>
+                                <ul>
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                    <li><a href="announcements.html">Announcements</a></li>
+                                    <li><a href="search-crops.html">Search Crops</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-section">
+                                <h4>For Farmers</h4>
+                                <ul>
+                                    <li><a href="farmer-registration.html">Register</a></li>
+                                    <li><a href="farmer-login.html">Login</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-section">
+                                <h4>For Buyers</h4>
+                                <ul>
+                                    <li><a href="buyer-registration.html">Register</a></li>
+                                    <li><a href="buyer-login.html">Login</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <p>&copy; 2025 Rajkot Marketing Yard. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+
+                <script src="js/validation.js"></script>
+</body>
+</html>
+</asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>
